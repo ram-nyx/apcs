@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 PythonPrep — Complete Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Code+Pro:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0d1117; --s1:rgba(255,255,255,.04); --s2:rgba(255,255,255,.08);
+    --bd:rgba(255,255,255,.1); --gold:#f0c060; --gdim:rgba(240,192,96,.15);
+    --gborder:rgba(240,192,96,.35); --green:#56d364; --gdim2:rgba(86,211,100,.12);
+    --red:#f85149; --rdim:rgba(248,81,73,.12); --blue:#79c0ff;
+    --purple:#c084fc; --pdim:rgba(192,132,252,.1);
+    --txt:#e6edf3; --muted:rgba(230,237,243,.45); --mid:rgba(230,237,243,.7);
+    --r:14px; --mono:'Source Code Pro',monospace; --serif:'Playfair Display',Georgia,serif;
+    --sans:'Lato',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(240,192,96,.06),transparent 60%),radial-gradient(ellipse 60% 40% at 80% 100%,rgba(121,192,255,.05),transparent 60%);pointer-events:none;z-index:0}
+  #app{position:relative;z-index:1}
+
+  header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:13px 28px;background:rgba(13,17,23,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+  .logo{font-family:var(--serif);font-size:20px;color:var(--gold);letter-spacing:.5px}
+  .badge{font-family:var(--mono);font-size:11px;color:var(--gold);background:var(--gdim);border:1px solid var(--gborder);border-radius:20px;padding:4px 14px}
+
+  .page{display:none;animation:fadeUp .28s ease}
+  .page.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  .wrap{max-width:860px;margin:0 auto;padding:34px 20px}
+
+  /* MENU */
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .h1{font-family:var(--serif);font-size:36px;color:var(--txt);margin-bottom:8px;line-height:1.15}
+  .sub{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:30px;max-width:540px}
+
+  .stats-row{display:flex;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+  .sc{flex:1;min-width:120px;border-radius:var(--r);padding:16px;text-align:center;border:1px solid}
+  .sc.g{background:rgba(240,192,96,.07);border-color:rgba(240,192,96,.25)}
+  .sc.b{background:rgba(121,192,255,.07);border-color:rgba(121,192,255,.25)}
+  .sc.v{background:rgba(86,211,100,.07);border-color:rgba(86,211,100,.25)}
+  .sc.p{background:var(--pdim);border-color:rgba(192,132,252,.25)}
+  .sn{font-family:var(--serif);font-size:30px;font-weight:900}
+  .sc.g .sn{color:var(--gold)} .sc.b .sn{color:var(--blue)} .sc.v .sn{color:var(--green)} .sc.p .sn{color:var(--purple)}
+  .sl{font-size:12px;color:var(--muted);margin-top:4px}
+
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  .mc{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:26px 22px;cursor:pointer;transition:all .2s}
+  .mc:hover{background:var(--s2);border-color:var(--gborder);transform:translateY(-2px)}
+  .mc.full{grid-column:1/-1}
+  .mc-icon{font-size:26px;margin-bottom:10px}
+  .mc-title{font-family:var(--serif);font-size:18px;color:var(--gold);margin-bottom:7px}
+  .mc-sub{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+  .tips{background:rgba(240,192,96,.06);border:1px solid rgba(240,192,96,.2);border-radius:var(--r);padding:16px 20px}
+  .tips-t{font-weight:700;color:var(--gold);margin-bottom:8px;font-size:14px}
+  .tips-b{font-size:13.5px;color:var(--mid);line-height:1.8}
+  .tips-b em{color:var(--gold);font-style:normal;font-weight:600}
+
+  /* SHARED */
+  .back{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;font-family:var(--sans);margin-bottom:22px;padding:0;transition:color .15s}
+  .back:hover{color:var(--txt)}
+  .sec-title{font-family:var(--serif);font-size:26px;margin-bottom:4px}
+  .sec-sub{color:var(--muted);font-size:13.5px;margin-bottom:20px}
+
+  .fbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .fb{padding:5px 14px;border-radius:20px;border:1px solid var(--bd);background:transparent;color:var(--muted);font-size:13px;font-family:var(--sans);cursor:pointer;transition:all .15s}
+  .fb:hover{border-color:var(--gborder);color:var(--txt)}
+  .fb.on{background:var(--gdim);border-color:var(--gborder);color:var(--gold)}
+
+  /* PROGRESS */
+  .prog{background:rgba(255,255,255,.06);border-radius:999px;height:5px;margin-bottom:22px;overflow:hidden}
+  .prog-f{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),#e08820);transition:width .35s ease}
+
+  /* FLASHCARD */
+  .fc{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:34px 30px;min-height:200px;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;justify-content:center}
+  .fc:hover{background:var(--s2)}
+  .fc.flipped{background:rgba(240,192,96,.07);border-color:var(--gborder)}
+  .ttag{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(240,192,96,.6);margin-bottom:12px}
+  .fq{font-size:17.5px;line-height:1.65}
+  .fa{font-size:14.5px;line-height:1.75;white-space:pre-line;color:var(--mid)}
+  .fa code,.fa pre{font-family:var(--mono);font-size:13px;background:rgba(0,0,0,.3);border-radius:6px;padding:2px 6px}
+  .fhint{text-align:center;font-size:12px;color:var(--muted);margin:7px 0 12px}
+  .hint-box{background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.14);border-radius:10px;padding:11px 15px;font-size:13px;color:var(--muted);font-style:italic;margin-bottom:12px}
+
+  .btn-row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+  .nbtn{background:var(--s2);border:1px solid var(--bd);color:var(--txt);border-radius:10px;padding:10px 24px;cursor:pointer;font-size:15px;font-family:var(--sans);transition:all .15s}
+  .nbtn:hover{background:rgba(255,255,255,.12)}
+  .ctr{color:var(--muted);font-size:14px;font-family:var(--mono)}
+
+  .known-row{display:flex;gap:10px;justify-content:center;margin:13px 0}
+  .kbtn{padding:8px 20px;border-radius:10px;cursor:pointer;font-size:14px;font-family:var(--sans);transition:all .15s}
+  .kbtn.g{border:1px solid rgba(86,211,100,.4);background:transparent;color:var(--green)}
+  .kbtn.g:hover,.kbtn.g.on{background:var(--gdim2)}
+  .kbtn.r{border:1px solid rgba(248,81,73,.4);background:transparent;color:var(--red)}
+  .kbtn.r:hover,.kbtn.r.on{background:var(--rdim)}
+
+  .hint-tog{display:block;margin:0 auto 4px;background:rgba(240,192,96,.07);border:1px solid var(--gborder);color:var(--gold);border-radius:8px;padding:7px 18px;font-size:13px;font-family:var(--sans);cursor:pointer;transition:all .15s}
+  .hint-tog:hover{background:var(--gdim)}
+
+  /* QUIZ */
+  .qcard{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:22px 22px;margin-bottom:14px}
+  .qq{font-size:15px;line-height:1.65;margin-bottom:13px}
+  .rbtn{background:var(--gdim);border:1px solid var(--gborder);color:var(--gold);border-radius:8px;padding:7px 16px;font-size:13px;font-family:var(--sans);cursor:pointer;margin-bottom:10px;transition:all .15s}
+  .rbtn:hover{background:rgba(240,192,96,.25)}
+  .abox{background:rgba(0,0,0,.25);border-radius:8px;padding:12px 15px;font-size:13.5px;white-space:pre-line;line-height:1.7;color:var(--mid);margin-bottom:12px;font-family:var(--mono)}
+  .sa{display:flex;gap:10px}
+  .abtn{flex:1;padding:9px;border-radius:9px;cursor:pointer;font-size:14px;font-family:var(--sans);transition:all .15s}
+  .abtn.g{border:1px solid rgba(86,211,100,.4);background:transparent;color:var(--green)}
+  .abtn.g:hover,.abtn.g.on{background:var(--gdim2)}
+  .abtn.r{border:1px solid rgba(248,81,73,.4);background:transparent;color:var(--red)}
+  .abtn.r:hover,.abtn.r.on{background:var(--rdim)}
+
+  .subm{width:100%;padding:15px;background:linear-gradient(135deg,#f0c060,#d08020);border:none;border-radius:var(--r);color:#1a1005;font-size:16px;font-weight:700;font-family:var(--serif);cursor:pointer;margin-top:10px;transition:opacity .2s,transform .15s}
+  .subm:disabled{opacity:.4;cursor:not-allowed}
+  .subm:not(:disabled):hover{transform:translateY(-1px)}
+
+  .scorecard{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:42px 30px;text-align:center;margin-bottom:18px}
+  .sc-lbl{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .sc-big{font-family:var(--serif);font-size:68px;font-weight:900;color:var(--gold);line-height:1}
+  .sc-msg{margin-top:14px;font-size:15px;color:var(--mid)}
+  .alt-btn{width:100%;padding:13px;background:var(--s2);border:1px solid var(--bd);color:var(--txt);border-radius:var(--r);font-size:15px;font-family:var(--sans);cursor:pointer;margin-top:10px;transition:all .15s}
+  .alt-btn:hover{background:rgba(255,255,255,.12)}
+
+  /* REVIEW */
+  .rlist{display:flex;flex-direction:column;gap:12px}
+  .rcard{border-radius:var(--r);padding:18px 20px;border:1px solid var(--bd);background:var(--s1)}
+  .rcard.known{background:rgba(86,211,100,.05);border-color:rgba(86,211,100,.2)}
+  .rcard.unknown{background:rgba(248,81,73,.05);border-color:rgba(248,81,73,.2)}
+  .rh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+  .rq{font-size:14.5px;line-height:1.55}
+
+  /* MODULE BADGE */
+  .mbadge{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 9px;border-radius:10px;margin-right:6px;margin-bottom:3px}
+  .mbadge.m1{background:rgba(121,192,255,.12);color:var(--blue);border:1px solid rgba(121,192,255,.25)}
+  .mbadge.m2{background:var(--pdim);color:var(--purple);border:1px solid rgba(192,132,252,.25)}
+
+  @media(max-width:600px){
+    .mgrid{grid-template-columns:1fr}
+    .stats-row{flex-direction:column}
+    .fc{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">🐍 PythonPrep</div>
+    <div class="badge" id="hbadge">Applied Python for CS</div>
+  </header>
+
+  <!-- ── MENU ── -->
+  <div id="pg-menu" class="page active">
+    <div class="wrap">
+      <div class="eyebrow">Exam Preparation · All 4 Slides Combined</div>
+      <h1 class="h1">Module I &amp; Module II</h1>
+      <p class="sub">50 exam questions across Python Basics, Installation, Syntax, Variables, Data Types, Type Conversion, I/O, Control Flow, Loops, Functions, Lambda &amp; Modules.</p>
+      <div class="stats-row">
+        <div class="sc g"><div class="sn">25</div><div class="sl">Module I Questions</div></div>
+        <div class="sc b"><div class="sn">25</div><div class="sl">Module II Questions</div></div>
+        <div class="sc v"><div class="sn" id="m-known">0</div><div class="sl">Cards Known</div></div>
+        <div class="sc p"><div class="sn">50</div><div class="sl">Total Questions</div></div>
+      </div>
+      <div class="mgrid">
+        <div class="mc" onclick="startFlash()"><div class="mc-icon">🃏</div><div class="mc-title">Flashcards</div><div class="mc-sub">Flip Q&amp;A cards one by one. Mark known/unknown. Get hints. Track progress per topic.</div></div>
+        <div class="mc" onclick="startQuiz()"><div class="mc-icon">📝</div><div class="mc-title">Quiz Mode</div><div class="mc-sub">10 random questions. Reveal answers yourself, then self-score. See your result.</div></div>
+        <div class="mc full" onclick="startReview()"><div class="mc-icon">📖</div><div class="mc-title">Full Review Sheet</div><div class="mc-sub">All 50 questions with answers. Filter by module or topic. Mark each one. Best for last-minute revision.</div></div>
+      </div>
+      <div class="tips">
+        <div class="tips-t">📌 High-Priority Exam Topics</div>
+        <div class="tips-b">
+          <em>Mutable vs Immutable</em> · <em>== vs is</em> (interview question!) · <em>*args vs **kwargs</em> · <em>break / continue / pass</em> ·
+          <em>Lambda + map/filter/sorted</em> · <em>Operator precedence</em> · <em>range() 3 forms</em> · <em>Implicit vs Explicit type conversion</em> ·
+          <em>Local vs Global scope</em> · <em>Short-circuit evaluation</em> · <em>f-string formatting</em> · <em>for-else / while-else</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FLASHCARD ── -->
+  <div id="pg-flash" class="page">
+    <div class="wrap">
+      <button class="back" onclick="goMenu()">← Back to Menu</button>
+      <div class="fbar" id="fc-fbar"></div>
+      <div class="stats-row">
+        <div class="sc v"><div class="sn" id="fc-kn">0</div><div class="sl">Known</div></div>
+        <div class="sc g"><div class="sn" id="fc-un">0</div><div class="sl">Unseen</div></div>
+        <div class="sc" style="background:var(--rdim);border-color:rgba(248,81,73,.25)"><div class="sn" style="color:var(--red)" id="fc-pr">0</div><div class="sl">Need Practice</div></div>
+      </div>
+      <div class="prog"><div class="prog-f" id="fc-prog" style="width:0%"></div></div>
+      <div class="fc" id="fc-card" onclick="flipCard()">
+        <div class="ttag" id="fc-tag"></div>
+        <div id="fc-body"></div>
+      </div>
+      <div class="fhint" id="fc-fhint">Click card to reveal answer</div>
+      <button class="hint-tog" id="hint-tog" onclick="togHint()">Show Hint 💡</button>
+      <div class="hint-box" id="hint-box" style="display:none"></div>
+      <div class="known-row">
+        <button class="kbtn g" id="bk" onclick="markCard(true)">✓ I Know This</button>
+        <button class="kbtn r" id="bp" onclick="markCard(false)">✗ Need Practice</button>
+      </div>
+      <div class="btn-row">
+        <button class="nbtn" onclick="nav(-1)">← Prev</button>
+        <span class="ctr" id="fc-ctr">1 / 50</span>
+        <button class="nbtn" onclick="nav(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── QUIZ ── -->
+  <div id="pg-quiz" class="page">
+    <div class="wrap">
+      <button class="back" onclick="goMenu()">← Back to Menu</button>
+      <div class="sec-title">Self-Assessment Quiz</div>
+      <div class="sec-sub" id="qz-sub">10 random questions — reveal answers, then mark how well you knew each one</div>
+      <div id="qz-score" style="display:none">
+        <div class="scorecard">
+          <div class="sc-lbl">Your Score</div>
+          <div class="sc-big" id="sc-big"></div>
+          <div class="sc-msg" id="sc-msg"></div>
+        </div>
+        <button class="subm" onclick="startQuiz()">Try Another Quiz</button>
+        <button class="alt-btn" onclick="goMenu()">Back to Menu</button>
+      </div>
+      <div id="qz-qs"></div>
+      <button class="subm" id="qz-subm" onclick="submitQuiz()" disabled>Submit Quiz (0/10 answered)</button>
+    </div>
+  </div>
+
+  <!-- ── REVIEW ── -->
+  <div id="pg-review" class="page">
+    <div class="wrap">
+      <button class="back" onclick="goMenu()">← Back to Menu</button>
+      <div class="sec-title">Full Review Sheet</div>
+      <div class="sec-sub" id="rv-sub">All questions with answers</div>
+      <div class="fbar" id="rv-fbar"></div>
+      <div class="rlist" id="rv-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const Q = [
+/* ══════════════ MODULE I ══════════════ */
+{id:'1_01',m:'Module I',t:'What is Python?',
+q:'What is Python? Who created it and when? Why is it named "Python"?',
+a:'Python is a high-level, interpreted, general-purpose programming language.\nCreated by Guido van Rossum, first released in 1991.\nNamed after the British comedy group "Monty Python" (not the snake).\nEmphasizes code readability and simplicity.\nSupports procedural, OOP, and functional programming paradigms.',
+h:'Think: high-level, interpreted, 1991, Guido...'},
+
+{id:'1_02',m:'Module I',t:'Key Features',
+q:'List 5 key features of Python.',
+a:'1. Simple & readable syntax — resembles plain English\n2. Dynamically typed — no need to declare variable types\n3. Interpreted — code executed line by line\n4. Platform independent — runs on Windows, macOS, Linux\n5. Extensive standard library — "batteries included"\n6. Automatic memory management (garbage collection)',
+h:'Think: readable, dynamic, interpreted, portable, library-rich...'},
+
+{id:'1_03',m:'Module I',t:'Python vs Other Languages',
+q:'Compare Python strengths vs traditional languages like C/Java.',
+a:'PYTHON STRENGTHS:\n• Easy to learn and read\n• Rapid development\n• Huge community (400,000+ PyPI packages)\n• Automatic memory management\n• Versatile: web, AI, data science, IoT\n\nTRADITIONAL (C/Java) STRENGTHS:\n• Faster execution speed\n• Strongly typed\n• Better for low-level control\n• Manual memory management',
+h:'Python = easier/versatile, C/Java = faster/lower-level...'},
+
+{id:'1_04',m:'Module I',t:'Applications',
+q:'Name 8 real-world applications of Python.',
+a:'1. Web Development — Django, Flask\n2. Data Science & ML — NumPy, Pandas, TensorFlow\n3. Artificial Intelligence — NLP, computer vision\n4. Automation & Scripting — file handling, task bots\n5. Scientific Computing — simulations, research\n6. Game Development — Pygame\n7. Cybersecurity — penetration testing\n8. IoT — MicroPython on hardware\n9. Desktop GUI — Tkinter, PyQt\n10. DevOps & Cloud — AWS Boto3, Ansible\n\nLimitation: Not ideal for mobile apps.',
+h:'Web, Data/ML, AI, Automation, Science, Game, Security, IoT...'},
+
+{id:'1_05',m:'Module I',t:'Python Execution',
+q:'Explain the Python execution process. How is it platform-independent?',
+a:'Step 1: Programmer writes source code (.py file)\nStep 2: CPython interpreter compiles to bytecode (.pyc files)\nStep 3: Python Virtual Machine (PVM) executes the bytecode\n\nPlatform-independence: The .pyc bytecode runs on the PVM,\nwhich is available on every OS — so the same code runs\neverywhere without separate compilation (unlike C/Java).\n\nModes:\n• Interactive (REPL): python3 → line by line\n• Script mode: python3 hello.py → runs whole file',
+h:'Source → Bytecode → PVM → Output. PVM is cross-platform...'},
+
+{id:'1_06',m:'Module I',t:'Python Syntax',
+q:'List 5 Python syntax rules. How is Python different from C/Java syntax-wise?',
+a:'1. Case-sensitive: Name ≠ name\n2. No semicolons needed at end of statements\n3. No curly braces {} — indentation defines blocks\n4. Comments begin with #\n5. One statement per line (generally)\n6. Long lines can split using \\ or inside brackets\n\nDifferences from C/Java:\n• No type declarations (dynamic typing)\n• No curly braces (uses indentation)\n• No semicolons required\n• print() is a function, not a keyword',
+h:'No semicolons, no curly braces, indentation matters...'},
+
+{id:'1_07',m:'Module I',t:'Indentation',
+q:'Why is indentation so important in Python? What happens if it is wrong?',
+a:'Indentation defines code blocks (like {} in C/Java).\nAll statements in a block must be indented equally.\nStandard: 4 spaces per level.\nMixing tabs and spaces causes IndentationError.\n\nExample:\nif 10 > 5:\n    print("10 is greater")   # indented block\n    print("This runs too")\nprint("Outside the if")      # NOT indented\n\nWrong indentation:\nif True:\n    print("Hello")\n   print("Error!")   # 3 spaces → IndentationError',
+h:'4 spaces standard, wrong indentation = IndentationError...'},
+
+{id:'1_08',m:'Module I',t:'Variables',
+q:'What are variables? What are the rules for naming them? Give examples.',
+a:'A variable is a named container that stores data in memory.\nCreated the moment you assign a value. No declaration needed.\n\nNAMING RULES:\n1. Must start with a letter (a-z, A-Z) or underscore _\n2. CANNOT start with a digit (1name is invalid)\n3. Can contain letters, numbers, underscores only\n4. Cannot use reserved keywords (if, for, while...)\n5. Case-sensitive: score ≠ Score\n\nExamples:\n  name = "Alice"        # valid\n  age = 20              # valid\n  _private = True       # valid\n  1count = 5            # INVALID\n  for = 10              # INVALID (keyword)',
+h:'Start with letter/underscore, no spaces, no keywords...'},
+
+{id:'1_09',m:'Module I',t:'Variables',
+q:'How do multiple assignment and variable swapping work in Python?',
+a:'# Multiple assignment\nx = y = z = 0       # all set to 0\n\n# Tuple unpacking\na, b = 10, 20\nprint(a, b)         # 10 20\n\n# Variable swap (Pythonic — no temp variable needed!)\na, b = b, a\nprint(a, b)         # 20 10\n\n# Multiple values on one line\nname, age, gpa = "Alice", 20, 3.85',
+h:'Python swap uses tuple unpacking — a,b = b,a...'},
+
+{id:'1_10',m:'Module I',t:'Data Types',
+q:'List and explain all major Python data types with examples.',
+a:'int    — whole numbers:        10, -5, 1_000_000\nfloat  — decimals:             3.14, -0.5, 1.5e3\nstr    — text:                  "Hello", \'Python\'\nbool   — True or False\nlist   — ordered, mutable:      [1, 2, 3]\ntuple  — ordered, immutable:    (1, 2, 3)\ndict   — key-value pairs:       {"name":"Alice"}\nset    — unordered, unique:     {1, 2, 3}\nrange  — sequence of numbers:   range(5)\nfrozenset, bytes, bytearray, NoneType (None)\n\nCategories:\n• Numeric: int, float, complex (3+4j)\n• Sequence: str, list, tuple, range\n• Mapping: dict\n• Set types: set, frozenset\n• Boolean: bool (True=1, False=0)\n• None: represents absence of value',
+h:'14 types total. Group: numeric, sequence, mapping, set, bool, None...'},
+
+{id:'1_11',m:'Module I',t:'Data Types',
+q:'What is the difference between mutable and immutable types? Give an example using id().',
+a:'MUTABLE: id stays the SAME after modification.\n  a = []\n  id(a) → 1750556094592\n  a.append(23)\n  id(a) → 1750556094592  ← SAME!\n\n  Mutable types: list, dict, set, bytearray\n\nIMMUTABLE: Modification creates a NEW object (new id).\n  a = 100\n  id(a) → 1750555364688\n  a = a + 200\n  id(a) → 1750595022960  ← DIFFERENT!\n\n  Immutable types: int, float, str, tuple, bool, frozenset\n\nUse id() function to check.',
+h:'list is mutable (same id), int/str are immutable (new id)...'},
+
+{id:'1_12',m:'Module I',t:'Data Types',
+q:'Explain int, float and the float precision gotcha with an example.',
+a:'int: whole numbers — no size limit in Python\n  a = 10;  b = -25;  large = 1_000_000\n  a ** 2 → 100  (exponentiation)\n  a % 3  → 1    (modulus)\n\nfloat: decimal numbers\n  pi = 3.14159\n  sci = 1.5e3  # scientific notation = 1500.0\n  round(pi, 2) → 3.14\n\n⚠️ Float precision gotcha:\n  print(0.1 + 0.2)\n  → 0.30000000000000004  (NOT 0.3!)\n\nFix: use round() or the decimal module when precision matters.',
+h:'Floats have precision issues — 0.1+0.2 ≠ 0.3 exactly...'},
+
+{id:'1_13',m:'Module I',t:'Strings',
+q:'What string operations are supported in Python? Demonstrate with examples.',
+a:'s = "Hello"\n\nConcatenation:   "Hello" + " World"  → "Hello World"\nRepetition:      "Hi" * 3            → "HiHiHi"\nLength:          len("Hello")         → 5\nIndexing:        "Hello"[0]           → "H"\nSlicing:         "Hello"[1:3]         → "el"\n\nStrings are IMMUTABLE.\nMulti-line: use triple quotes \'\'\'...\'\'\'  or """..."""\n\nCommon methods:\n  upper(), lower(), strip(), replace(), split(),\n  find(), count(), startswith(), endswith(), join()',
+h:'Strings support +, *, len(), indexing, slicing...'},
+
+{id:'1_14',m:'Module I',t:'Type Conversion',
+q:'What is type conversion? Explain implicit vs explicit with examples.',
+a:'TYPE CONVERSION = changing a value from one type to another.\n\nIMPLICIT (automatic — Python does it):\n  x = 10      # int\n  y = 3.5     # float\n  result = x + y  → 13.5 (float)  ← int promoted to float\n  True + 5    → 6  (True treated as 1)\n\nEXPLICIT (manual — programmer does it):\n  int(3.9)      → 3     (truncates, NOT rounds!)\n  int("42")     → 42\n  int(True)     → 1\n  float(10)     → 10.0\n  str(100)      → "100"\n  bool(0)       → False\n  bool("")      → False  (empty = falsy)\n  bool(42)      → True\n\nbool() falsy values: 0, "", None, [], {}, ()',
+h:'Implicit=auto (int→float), Explicit=manual (int(), float(), str())...'},
+
+{id:'1_15',m:'Module I',t:'Type Conversion',
+q:'What are falsy values in Python? How does bool() treat them?',
+a:'FALSY values (bool() returns False):\n  bool(0)      → False\n  bool(0.0)    → False\n  bool("")     → False  (empty string)\n  bool(None)   → False\n  bool([])     → False  (empty list)\n  bool({})     → False  (empty dict)\n  bool(())     → False  (empty tuple)\n\nTRUTHY values (bool() returns True):\n  bool(42)     → True\n  bool("Hi")   → True\n  bool([1,2])  → True\n\nUseful for conditions:\n  name = ""\n  display = name or "Anonymous"  → "Anonymous"\n  (short-circuit evaluation!)',
+h:'0, empty string, None, empty collections are all falsy...'},
+
+{id:'1_16',m:'Module I',t:'I/O',
+q:'How does print() work? Explain sep= and end= parameters with examples.',
+a:'print() displays output to the console.\n\nBasic:\n  print("Hello, World!")\n  print("Name:", "Alice", "Age:", 20)\n\nsep= changes the separator (default is a space):\n  print("A", "B", "C", sep="-")   → A-B-C\n  print("A", "B", "C", sep="")    → ABC\n\nend= changes what follows the output (default is newline \\n):\n  print("Hello", end=" ")\n  print("World")   → Hello World (on same line)\n\nPrint empty line:\n  print()',
+h:'sep= changes separator, end= changes line ending...'},
+
+{id:'1_17',m:'Module I',t:'I/O',
+q:'How does input() work? Why must you convert the result?',
+a:'input() reads text from the user (keyboard).\nAlways returns a STRING — no matter what the user types.\n\nBasic:\n  name = input("Enter your name: ")\n  print("Hello,", name)\n\nNumeric input REQUIRES conversion:\n  age = int(input("Enter your age: "))\n  height = float(input("Enter height (m): "))\n\nIf you skip conversion:\n  x = input("Enter number: ")  → "5" (string, not int)\n  x + 3  → TypeError!\n\nProgram PAUSES and waits until user presses Enter.',
+h:'input() ALWAYS returns a string — convert with int() or float()...'},
+
+{id:'1_18',m:'Module I',t:'I/O',
+q:'Explain f-strings. What format specifiers are supported?',
+a:'f-strings (Python 3.6+) are the RECOMMENDED way to format output.\nPrefix the string with f and use {} to embed variables/expressions.\n\nBasic:\n  name = "Alice"; score = 95.5\n  print(f"Name: {name}, Score: {score}")\n\nFormat specifiers:\n  f"{price:.2f}"    → 2 decimal places (e.g., 1234.57)\n  f"{qty:05d}"      → zero-padded integer (e.g., 00003)\n  f"{total:,.2f}"   → thousands separator (e.g., 1,234.57)\n\nExpressions inside {}:\n  x = 5\n  print(f"Square of {x} = {x**2}")  → Square of 5 = 25\n\nOther methods (older):\n  "{}".format(name)   # .format() method\n  "%s" % name         # % formatting',
+h:'f"..." with {variable:.2f} for formatting...'},
+
+{id:'1_19',m:'Module I',t:'Operators',
+q:'Explain arithmetic operators in Python with examples. What does // and % do?',
+a:'+ addition:       12 + 22 = 34\n- subtraction:    30 - 10 = 20\n* multiplication: 2 * 2 = 4\n/ division:       4 / 2 = 2.0  (always float!)\n// floor division: 10 // 3 = 3  (rounds DOWN)\n% modulus:        5 % 2 = 1   (remainder)\n** exponentiation: 25 ** 2 = 625\n\nFloor vs Regular division:\n  10 / 3  → 3.3333...  (float)\n  10 // 3 → 3          (integer, floor)\n  20 // 3 → 6          (floor of 6.666)\n  round(22/3) → 7      (rounds normally)',
+h:'/ always returns float, // floors result, % is remainder...'},
+
+{id:'1_20',m:'Module I',t:'Operators',
+q:'What is the difference between == and "is" operators? (Classic interview question)',
+a:'== checks CONTENT/VALUE equality\n"is" checks IDENTITY (same memory address / same id())\n\nExamples:\n  12 == 12.0   → True   (same value)\n  12 is 12.0   → False  (different objects, different id)\n\n  "python" == "python" → True\n  "python" is "python" → True  (Python interns short strings)\n\n  a = [1,2,3]\n  b = [1,2,3]\n  a == b  → True   (same content)\n  a is b  → False  (two different list objects)\n\nRule of thumb:\n  Use == to compare values.\n  Use is only to check for None: if x is None.',
+h:'== compares values, is compares memory addresses...'},
+
+{id:'1_21',m:'Module I',t:'Operators',
+q:'Explain logical operators (and, or, not) and short-circuit evaluation.',
+a:'and: True only if BOTH conditions are True\nor:  True if AT LEAST ONE condition is True\nnot: reverses the boolean value\n\nTruth table:\n  True and False → False\n  True or  False → True\n  not True       → False\n\nSHORT-CIRCUIT EVALUATION:\n• "and": if first is False → second is NEVER checked\n• "or":  if first is True  → second is NEVER checked\n\nPractical use:\n  # Safe division\n  if x != 0 and 100/x > 5: ...\n  # (100/x only runs if x != 0)\n\n  # Default value\n  name = ""\n  display = name or "Anonymous"  → "Anonymous"',
+h:'and/or short-circuit: stops as soon as result is known...'},
+
+{id:'1_22',m:'Module I',t:'Operators',
+q:'List the operator precedence order in Python (all 14 levels).',
+a:'1.  Parentheses        ( ) [ ] { }\n2.  Exponentiation      **\n3.  Unary              +a  -a  ~a\n4.  Multiply/Div/Mod   *  /  //  %\n5.  Add/Subtract       +  -\n6.  Shift operators    >>  <<\n7.  Bitwise AND        &\n8.  Bitwise XOR        ^\n9.  Bitwise OR         |\n10. Comparison         >=  <=  >  <\n11. Equality           ==  !=\n12. Assignment         =  +=  -=  etc.\n13. Identity/Membership  is  in  not in\n14. Logical            and  or  not\n\nHigher number = lower precedence.',
+h:'PEMDAS first, then bitwise, then comparison, then logical...'},
+
+{id:'1_23',m:'Module I',t:'Strings',
+q:'Name 8 commonly used string methods and explain each.',
+a:'upper() / lower()   — change case\nstrip()             — remove leading/trailing whitespace\nlstrip() / rstrip() — remove left/right whitespace\nreplace(old, new)   — replace substring\nsplit(sep)          — split into list\nfind(val)           — return index of first occurrence\ncount(val)          — count occurrences\nstartswith(val)     — check prefix\nendswith(val)       — check suffix\njoin(iterable)      — join list into string\ncenter(width)       — centre-align text\n\nNote: ALL string methods return NEW values.\nStrings are IMMUTABLE — originals are never changed.',
+h:'upper, lower, strip, replace, split, find, count, join...'},
+
+{id:'1_24',m:'Module I',t:'I/O',
+q:'What common I/O errors can occur? How do you handle them?',
+a:'ValueError: int() on non-numeric string\n  e.g., int("hello") → ValueError\n  Fix: use try-except or validate first\n\nNameError: using variable before assignment\n  e.g., print(x) before x = 5\n\nTypeError: adding str and int\n  e.g., "Age: " + 25 → TypeError\n  Fix: "Age: " + str(25)\n\nEOFError: input() with no data\n  (occurs in automated testing)\n\nIndentationError: wrong indentation\n\nBest practice: always test with edge cases including\nempty input, very large numbers, and unexpected types.',
+h:'ValueError, TypeError, NameError, IndentationError...'},
+
+{id:'1_25',m:'Module I',t:'What is Python?',
+q:'Why is Python so popular? What is the TIOBE Index? Name 4 companies that use Python.',
+a:'Python is ranked #1 on TIOBE Index for multiple consecutive years.\n\nReasons for popularity:\n• Beginner-friendly: less boilerplate, focus on logic\n• 400,000+ packages on PyPI\n• Versatile: web, AI, data, automation, IoT\n• Strong support for rapid prototyping & research\n• Large, active community\n\nUsed by: Google, Netflix, Instagram, NASA, Dropbox,\nSpotify, Reddit, Facebook (PyTorch), and more.\n\nPython IDEs:\n  IDLE, VS Code, PyCharm, Jupyter Notebook, Thonny',
+h:'#1 on TIOBE, 400k+ packages, used by Google/Netflix/NASA...'},
+
+/* ══════════════ MODULE II ══════════════ */
+{id:'2_01',m:'Module II',t:'Conditional Statements',
+q:'Explain if, if-else, and if-elif-else with a complete example.',
+a:'# if — runs only if condition is True\nage = 18\nif age >= 18:\n    print("Adult")\n\n# if-else — two paths\nmarks = 45\nif marks >= 50:\n    print("Pass")\nelse:\n    print("Fail")  → Fail\n\n# if-elif-else — multiple conditions\ngrade = 75\nif grade >= 90:   print("A")\nelif grade >= 80: print("B")\nelif grade >= 70: print("C")  → C\nelif grade >= 60: print("D")\nelse:             print("F")\n\nKey: Python STOPS checking after the first True condition.',
+h:'if → elif → else. Python stops at first True...'},
+
+{id:'2_02',m:'Module II',t:'Conditional Statements',
+q:'What is nested if? Give an example. What is the danger?',
+a:'A nested if is an if statement INSIDE another if statement.\nUsed when multiple levels of conditions are needed.\nEach level must be properly indented.\n\nExample:\n  num = 15\n  if num > 0:\n      print("Positive")\n      if num % 2 == 0:\n          print("Even")\n      else:\n          print("Odd")    → Output: Positive, Odd\n  else:\n      print("Non-positive")\n\nDanger: Too deeply nested code becomes hard to read.\nRefactor using elif or logical operators when possible.',
+h:'if inside if. Each level adds 4 spaces of indent...'},
+
+{id:'2_03',m:'Module II',t:'Conditional Statements',
+q:'What is the ternary / conditional expression? Give 2 examples.',
+a:'Syntax: value_if_true if condition else value_if_false\n\nExample 1:\n  age = 20\n  status = "Adult" if age >= 18 else "Minor"\n  print(status)  → Adult\n\nExample 2 (chained):\n  a, b = 330, 330\n  print("A") if a>b else print("=") if a==b else print("B")\n  → prints "="\n\nIn print:\n  print("Pass" if marks >= 50 else "Fail")\n\nAlso called: Conditional Expression or Ternary Operator.',
+h:'All on one line: value_if_true if condition else value_if_false...'},
+
+{id:'2_04',m:'Module II',t:'Conditional Statements',
+q:'What is short-circuit evaluation? Give an example where it prevents an error.',
+a:'Python stops evaluating as soon as the result is known.\n\nWith "and": if first is False → second NEVER checked.\nWith "or":  if first is True  → second NEVER checked.\n\nPreventing errors:\n  x = 0\n  if x != 0 and 100/x > 5:   # 100/x skipped when x=0!\n      print("OK")\n  else:\n      print("Safe: division avoided")  → this prints\n\nDefault value with "or":\n  name = ""\n  display = name or "Anonymous"  → "Anonymous"\n  (because "" is falsy, Python evaluates "Anonymous")',
+h:'"and" stops on first False, "or" stops on first True...'},
+
+{id:'2_05',m:'Module II',t:'Conditional Statements',
+q:'What are the 3 common syntax mistakes with conditionals?',
+a:'1. Using = instead of ==:\n   if x = 5:   → SyntaxError!\n   if x == 5:  ✓\n\n2. Missing colon at end:\n   if x == 5   → SyntaxError!\n   if x == 5:  ✓\n\n3. Wrong indentation:\n   if x > 0:\n   print("pos")   → IndentationError!\n\n   if x > 0:\n       print("pos")  ✓\n\n4. Using "else if" instead of "elif":\n   else if x>5:  → SyntaxError! Use elif.',
+h:'=vs==, missing colon, wrong indent, elif not "else if"...'},
+
+{id:'2_06',m:'Module II',t:'Loops',
+q:'Explain the for loop. How does it work with a list, string, and range()?',
+a:'The for loop iterates over a sequence: list, tuple, string, range.\nLoop variable takes each value in turn.\n\n# List:\nfruits = ["apple","banana","cherry"]\nfor fruit in fruits:\n    print(fruit)   → apple, banana, cherry\n\n# String (character by character):\nfor ch in "Python":\n    print(ch, end="-")   → P-y-t-h-o-n-\n\n# range():\nfor i in range(5):\n    print(i, end=" ")   → 0 1 2 3 4\n\nNo index variable needed beforehand (unlike C/Java).',
+h:'Iterate list, string, or range. No index needed...'},
+
+{id:'2_07',m:'Module II',t:'Loops',
+q:'Explain all 3 forms of range() with examples.',
+a:'range(stop)           → 0 to stop-1\n  range(6) → 0,1,2,3,4,5  (NOT 6!)\n\nrange(start, stop)    → start to stop-1\n  range(2, 8) → 2,3,4,5,6,7\n\nrange(start, stop, step) → with increment\n  range(0, 10, 2) → 0,2,4,6,8    (step=2)\n  range(10, 0, -1) → 10,9,8,...1  (countdown)\n\nrange() is memory-efficient: generates numbers on demand.\nUse list(range(5)) to see all values: [0,1,2,3,4].',
+h:'range(6) = 0-5 NOT 0-6. Three forms: stop, start/stop, step...'},
+
+{id:'2_08',m:'Module II',t:'Loops',
+q:'Explain the while loop. What is an infinite loop and how do you avoid it?',
+a:'Repeats as long as condition is True.\nCondition checked BEFORE each iteration.\nBest when number of iterations is unknown.\n\n# Example:\ncount = 5\nwhile count > 0:\n    print(count, end=" ")  → 5 4 3 2 1\n    count -= 1\nprint("Go!")\n\nINFINITE LOOP (wrong):\n  x = 1\n  while x > 0:\n      print(x)   # x never changes → loops forever!\n\nFix: always update the condition variable inside the loop.\n\nUse break to exit:\n  while True:\n      val = input("Type quit: ")\n      if val == "quit": break',
+h:'while needs a condition update or break to terminate...'},
+
+{id:'2_09',m:'Module II',t:'Loops',
+q:'Compare for vs while loops. When should you use each?',
+a:'USE for WHEN:\n• Number of iterations is KNOWN\n• Iterating over a sequence (list, string, range)\n  for i in range(10): ...\n  for item in my_list: ...\n  (for is cleaner and more Pythonic for sequences)\n\nUSE while WHEN:\n• Number of iterations is UNKNOWN\n• Condition-based looping\n  while user_input != "quit": ...\n• Waiting for an event\n  while not file_ready(): time.sleep(1)\n\nFor loops are safer (won\'t accidentally go infinite).\nWhile loops are more flexible.',
+h:'for = known count/sequence, while = unknown/condition-based...'},
+
+{id:'2_10',m:'Module II',t:'Loops',
+q:'What is enumerate()? What is zip()? Give an example of each.',
+a:'enumerate() gives index AND value together:\n  fruits = ["apple","banana","cherry"]\n  for i, fruit in enumerate(fruits):\n      print(i, fruit)\n  → 0 apple\n     1 banana\n     2 cherry\n\nzip() combines two+ iterables in parallel:\n  names  = ["Alice","Bob","Carol"]\n  scores = [85, 92, 78]\n  for name, score in zip(names, scores):\n      print(f"{name}: {score}")\n  → Alice: 85\n     Bob: 92\n     Carol: 78',
+h:'enumerate = index+value, zip = parallel iteration...'},
+
+{id:'2_11',m:'Module II',t:'Loop Control',
+q:'Explain break, continue, and pass with complete examples.',
+a:'break — EXIT the loop entirely:\n  for i in range(1,10):\n      if i == 5: break\n      print(i, end=" ")\n  → 1 2 3 4\n\ncontinue — SKIP current iteration, go to next:\n  for i in range(1,11):\n      if i % 2 == 0: continue\n      print(i, end=" ")\n  → 1 3 5 7 9  (only odd numbers)\n\npass — PLACEHOLDER (do nothing):\n  for x in [0,1,2]:\n      pass   # valid — prevents empty block error\n\n  def my_function():  # empty function\n      pass\n\n  try:\n      x = 1/0\n  except ZeroDivisionError:\n      pass   # silently ignore',
+h:'break=exit loop, continue=skip iteration, pass=placeholder...'},
+
+{id:'2_12',m:'Module II',t:'Loop Control',
+q:'What does the else clause do in a loop? When does it NOT execute?',
+a:'The else block runs when the loop FINISHES NORMALLY.\nIt does NOT run if the loop exits via break.\n\nfor-else (search pattern):\n  numbers = [1,3,5,7,9]\n  target = 4\n  for n in numbers:\n      if n == target:\n          print("Found:", n)\n          break\n  else:\n      print("Not found!")  → "Not found!" (break never hit)\n\nwhile-else:\n  i = 0\n  while i < 3:\n      i += 1\n  else:\n      print("Loop ended normally")\n\nVery useful for search operations!',
+h:'else runs only if NO break fired. Great for search loops...'},
+
+{id:'2_13',m:'Module II',t:'Functions',
+q:'Why do we need functions? What is the DRY principle?',
+a:'Functions let you REUSE code without rewriting it.\nThey break programs into smaller, manageable pieces.\nMakes code easier to read, test, and debug.\n\nDRY = Don\'t Repeat Yourself\nInstead of copying the same code 5 times, write a function and call it 5 times.\n\nBenefits:\n1. Reusability — write once, use many times\n2. Readability — code is easier to understand\n3. Testability — test each function independently\n4. Maintainability — fix bug in one place\n5. Modularity — functions can call other functions\n\nFunctions without return give None by default.',
+h:'DRY=Don\'t Repeat Yourself. Reuse, readability, testability...'},
+
+{id:'2_14',m:'Module II',t:'Functions',
+q:'How do you define and call a function in Python? What is a docstring?',
+a:'# Syntax\ndef function_name(parameters):\n    """Docstring — describes the function"""\n    # function body\n    return value\n\n# Simple example\ndef greet():\n    print("Hello, World!")\n\ngreet()   → Hello, World!  (callable multiple times)\n\nDocstring: a string literal at the START of a function.\nEnclosed in triple quotes """ or \'\'\'.\n\ndef calculate_area(length, width):\n    """Calculate area of a rectangle."""\n    return length * width\n\nAccess docstring:\n  print(calculate_area.__doc__)\n  help(calculate_area)',
+h:'def keyword, indented body, optional docstring in """...'},
+
+{id:'2_15',m:'Module II',t:'Functions',
+q:'What is the return statement? Can a function return multiple values?',
+a:'return sends a value back to the caller.\nFunctions without return → return None by default.\nreturn also EXITS the function immediately.\n\nBasic:\n  def add(a, b):\n      return a + b\n  result = add(5, 3)   → 8\n\nMultiple values returned as a TUPLE:\n  def min_max(lst):\n      return min(lst), max(lst)\n\n  lo, hi = min_max([3,1,7,2])\n  print(lo, hi)   → 1 7\n\nEarly return:\n  def absolute(n):\n      if n >= 0: return n\n      return -n',
+h:'return exits function and sends value back. Multiple = tuple...'},
+
+{id:'2_16',m:'Module II',t:'Functions',
+q:'Explain parameter vs argument. What happens if you pass wrong number?',
+a:'PARAMETER: variable in the function DEFINITION.\nARGUMENT: actual value passed when CALLING.\n\ndef introduce(name, age):   ← name, age are PARAMETERS\n    print(f"I am {name}, {age} years old.")\n\nintroduce("Alice", 25)      ← "Alice", 25 are ARGUMENTS\n→ I am Alice, 25 years old.\n\nWrong number of arguments:\n  introduce("Alice")   → TypeError (missing 1 argument)\n  introduce("Alice", 25, "Delhi")  → TypeError (too many)\n\nFix with default values or *args for flexibility.',
+h:'Definition=parameter, call=argument. Wrong count=TypeError...'},
+
+{id:'2_17',m:'Module II',t:'Functions',
+q:'What are default parameters? What is the important rule about their position?',
+a:'Default value is used when no argument is passed.\n\ndef greet(name, msg="Hello"):\n    print(f"{msg}, {name}!")\n\ngreet("Alice")           → Hello, Alice!\ngreet("Bob","Good day") → Good day, Bob!\n\ndef power(base, exp=2):\n    return base ** exp\npower(3)    → 9  (3²)\npower(3,3)  → 27 (3³)\n\n⚠️ IMPORTANT RULE:\nDefault parameters must come AFTER non-default ones!\n\n  def f(a=1, b):   → SyntaxError!\n  def f(a, b=1):   ✓ correct',
+h:'Defaults come AFTER non-defaults. def f(a, b=1) not f(a=1, b)...'},
+
+{id:'2_18',m:'Module II',t:'Functions',
+q:'Explain keyword arguments and positional arguments. Can you mix them?',
+a:'POSITIONAL arguments: matched by position (order matters)\n  def info(name, age, city): ...\n  info("Alice", 25, "Delhi")\n\nKEYWORD arguments: matched by name (order doesn\'t matter)\n  info(city="Delhi", name="Alice", age=25)\n\nMixed (positional MUST come before keyword):\n  info("Alice", city="Delhi", age=25)   ✓\n  info(city="Delhi", "Alice", 25)       ✗ SyntaxError!\n\ndescribe_pet(name="Whiskers", animal="cat")\ndescribe_pet(animal="hamster", name="Harry")\ndescribe_pet("Rex", animal="dog")   # mixed',
+h:'Positional first, keyword by name. Positional before keyword...'},
+
+{id:'2_19',m:'Module II',t:'Functions',
+q:'Explain *args and **kwargs with examples.',
+a:'*args — unknown number of POSITIONAL arguments → tuple:\n  def total(*nums):\n      return sum(nums)\n  total(1,2,3)         → 6\n  total(10,20,30,40)   → 100\n\n**kwargs — unknown number of KEYWORD arguments → dict:\n  def show_info(**details):\n      for key, val in details.items():\n          print(f"{key}: {val}")\n  show_info(name="Alice", age=25, city="Mumbai")\n  → name: Alice\n     age: 25\n     city: Mumbai\n\n* → receives as tuple\n** → receives as dictionary',
+h:'*args=tuple of positional, **kwargs=dict of keyword args...'},
+
+{id:'2_20',m:'Module II',t:'Functions',
+q:'What is variable scope? What is the difference between local and global variables?',
+a:'LOCAL variable: defined INSIDE a function — only accessible there.\nGLOBAL variable: defined OUTSIDE — accessible everywhere.\n\nx = 100  # global\n\ndef func():\n    x = 50   # local x — DIFFERENT from global!\n    print("Inside:", x)   → 50\n\nfunc()\nprint("Outside:", x)     → 100  (global unchanged)\n\nTo MODIFY global inside a function use "global" keyword:\n  count = 0\n  def increment():\n      global count\n      count += 1\n  increment()\n  print(count)  → 1\n\nAvoid overusing global variables — can cause bugs.',
+h:'Local=inside function only, global=everywhere. Use "global" keyword to modify...'},
+
+{id:'2_21',m:'Module II',t:'Functions',
+q:'What is recursion? Give a factorial example. What is the base case?',
+a:'Recursion: a function that CALLS ITSELF.\n\nMust have a BASE CASE to stop (otherwise stack overflow!).\n\nFactorial:\n  def factorial(n):\n      if n == 0 or n == 1:   # BASE CASE\n          return 1\n      return n * factorial(n-1)  # recursive call\n\n  factorial(5) → 5×4×3×2×1 = 120\n\nFibonacci:\n  def fib(n):\n      if n <= 1: return n    # base case\n      return fib(n-1) + fib(n-2)\n  fib(6)  → 8\n\nDangers:\n• No base case → infinite recursion (RecursionError)\n• Uses more memory/processor than loops',
+h:'Must have a base case! n==0 or n==1 for factorial...'},
+
+{id:'2_22',m:'Module II',t:'Lambda',
+q:'What is a lambda function? What is its syntax? Give 3 examples.',
+a:'A lambda is a small, ANONYMOUS (unnamed) function.\nDefined with the lambda keyword.\nCan take any number of arguments but only ONE expression.\nThe expression is automatically returned.\n\nSyntax: lambda arguments: expression\n\nExamples:\n  square = lambda x: x * x\n  print(square(5))   → 25\n\n  add = lambda a, b: a + b\n  print(add(3, 4))   → 7\n\n  classify = lambda n: "even" if n%2==0 else "odd"\n  print(classify(4))  → even\n\nBest used: as short anonymous functions inside other functions.',
+h:'lambda arguments: expression — one-liner, anonymous...'},
+
+{id:'2_23',m:'Module II',t:'Lambda',
+q:'How are lambda functions used with map(), filter(), and sorted()?',
+a:'map() — apply function to every element:\n  nums = [1,2,3,4,5]\n  doubled = list(map(lambda x: x*2, nums))\n  → [2,4,6,8,10]\n\nfilter() — keep elements where function returns True:\n  evens = list(filter(lambda x: x%2==0, nums))\n  → [2,4]\n\n  words = ["hi","hello","cat","Python","ok"]\n  long = list(filter(lambda w: len(w)>3, words))\n  → ["hello","Python"]\n\nsorted() with key=:\n  students = [("Alice",85),("Bob",72),("Carol",90)]\n  by_score = sorted(students, key=lambda s: s[1])\n  → [("Bob",72),("Alice",85),("Carol",90)]\n\n  # Descending:\n  sorted(students, key=lambda s: s[1], reverse=True)',
+h:'map=apply to all, filter=keep matching, sorted(key=lambda)...'},
+
+{id:'2_24',m:'Module II',t:'Lambda',
+q:'What are the limitations of lambda functions vs regular functions?',
+a:'LAMBDA LIMITATIONS:\n1. Only a SINGLE expression — no statements\n2. No assignment (x = ...) inside lambda\n3. Cannot have multiple return values\n4. No docstring\n5. Harder to debug (anonymous, no name)\n\n# Cannot do:\nlambda x: if x>0: return x   → SyntaxError!\n\n# Cannot do multiline:\nlambda x:\n    y = x*2\n    return y            → SyntaxError!\n\n# Ternary IS allowed:\nlambda n: "even" if n%2==0 else "odd"   ✓\n\nUSE def WHEN:\n• Logic is complex (multiple statements)\n• Function needs a docstring\n• Function will be reused and named',
+h:'Single expression only, no statements, no multiline...'},
+
+{id:'2_25',m:'Module II',t:'Loops',
+q:'What is a nested loop? Give an example with a multiplication table.',
+a:'A loop INSIDE another loop.\nOuter loop runs once for each complete inner loop.\nTotal iterations = outer × inner.\n\n# Multiplication table\nfor i in range(1,4):\n    for j in range(1,4):\n        print(i*j, end="\\t")\n    print()   # newline after each row\n\n# Output:\n# 1   2   3\n# 2   4   6\n# 3   6   9\n\n# Star pattern\nfor i in range(1,5):\n    print("*" * i)\n# *\n# **\n# ***\n# ****\n\nUseful for 2D data like matrices and tables.',
+h:'Outer × inner = total iterations. Good for tables/patterns...'},
+];
+
+/* ─── STATE ─── */
+let S = {
+  filter:'All Topics', fcIdx:0, fcFlip:false, fcHint:false,
+  known:{},
+  qzQs:[], qzAns:{}, qzRev:{}, qzDone:false,
+  rvFilter:'All Topics', rvExp:{}
+};
+
+const FILTERS_FC = ['All Topics','Module I','Module II',
+  ...new Set(Q.map(q=>q.t))];
+const FILTERS_RV = ['All Topics','Module I','Module II',
+  ...new Set(Q.map(q=>q.t))];
+
+function getQ(f){
+  if(f==='All Topics') return Q;
+  if(f==='Module I') return Q.filter(q=>q.m==='Module I');
+  if(f==='Module II') return Q.filter(q=>q.m==='Module II');
+  return Q.filter(q=>q.t===f);
+}
+
+function esc(s){
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/\n/g,'<br>');
+}
+
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('active');
+}
+
+function goMenu(){
+  document.getElementById('m-known').textContent = Object.values(S.known).filter(v=>v===true).length;
+  document.getElementById('hbadge').textContent='Applied Python for CS';
+  show('menu');
+}
+
+/* ── FLASHCARDS ── */
+function startFlash(){
+  S.filter='All Topics'; S.fcIdx=0; S.fcFlip=false; S.fcHint=false;
+  buildFcFilters(); renderFc();
+  document.getElementById('hbadge').textContent='Flashcard Mode';
+  show('flash');
+}
+
+function buildFcFilters(){
+  document.getElementById('fc-fbar').innerHTML =
+    FILTERS_FC.map(f=>`<button class="fb${S.filter===f?' on':''}" onclick="setFcF('${f.replace(/'/g,"\\'")}')">
+      ${esc(f)}</button>`).join('');
+}
+
+function setFcF(f){
+  S.filter=f; S.fcIdx=0; S.fcFlip=false; S.fcHint=false;
+  buildFcFilters(); renderFc();
+}
+
+function renderFc(){
+  const qs=getQ(S.filter), total=qs.length;
+  if(!total) return;
+  const q=qs[S.fcIdx];
+  const kn=Object.values(S.known).filter(v=>v===true).length;
+  const pr=Object.values(S.known).filter(v=>v===false).length;
+  const seen=Object.keys(S.known).filter(id=>qs.find(x=>x.id===id)).length;
+  document.getElementById('fc-kn').textContent=kn;
+  document.getElementById('fc-pr').textContent=pr;
+  document.getElementById('fc-un').textContent=total-seen;
+  document.getElementById('fc-prog').style.width=`${((S.fcIdx+1)/total)*100}%`;
+  document.getElementById('fc-ctr').textContent=`${S.fcIdx+1} / ${total}`;
+
+  const card=document.getElementById('fc-card');
+  card.className='fc'+(S.fcFlip?' flipped':'');
+  const mod=q.m==='Module I'?'m1':'m2';
+  document.getElementById('fc-tag').innerHTML=
+    `<span class="mbadge ${mod}">${q.m}</span>${esc(q.t)} · ${S.fcFlip?'Answer':'Question'}`;
+  document.getElementById('fc-body').innerHTML=S.fcFlip
+    ?`<div class="fa">${esc(q.a)}</div>`
+    :`<div class="fq">${esc(q.q)}</div>`;
+  document.getElementById('fc-fhint').textContent=S.fcFlip?'Click card to see question':'Click card to reveal answer';
+
+  const ht=document.getElementById('hint-tog');
+  const hb=document.getElementById('hint-box');
+  ht.style.display=S.fcFlip?'none':'block';
+  ht.textContent=S.fcHint?'Hide Hint':'Show Hint 💡';
+  if(S.fcHint&&!S.fcFlip){hb.style.display='block';hb.textContent='💡 '+q.h;}
+  else hb.style.display='none';
+
+  document.getElementById('bk').className='kbtn g'+(S.known[q.id]===true?' on':'');
+  document.getElementById('bp').className='kbtn r'+(S.known[q.id]===false?' on':'');
+}
+
+function flipCard(){S.fcFlip=!S.fcFlip;S.fcHint=false;renderFc();}
+function togHint(){S.fcHint=!S.fcHint;renderFc();}
+function markCard(v){
+  const q=getQ(S.filter)[S.fcIdx];
+  S.known[q.id]=S.known[q.id]===v?undefined:v;
+  if(S.known[q.id]===undefined) delete S.known[q.id];
+  renderFc();
+}
+function nav(d){
+  const qs=getQ(S.filter);
+  S.fcIdx=(S.fcIdx+d+qs.length)%qs.length;
+  S.fcFlip=false; S.fcHint=false;
+  const c=document.getElementById('fc-card');
+  c.style.transition='opacity .13s,transform .13s';
+  c.style.opacity='0'; c.style.transform='translateY(8px)';
+  setTimeout(()=>{renderFc();c.style.opacity='1';c.style.transform='translateY(0)';},130);
+}
+
+/* ── QUIZ ── */
+function startQuiz(){
+  S.qzQs=[...Q].sort(()=>Math.random()-.5).slice(0,10);
+  S.qzAns={}; S.qzRev={}; S.qzDone=false;
+  document.getElementById('hbadge').textContent='Quiz Mode';
+  document.getElementById('qz-score').style.display='none';
+  document.getElementById('qz-sub').style.display='';
+  document.getElementById('qz-subm').style.display='block';
+  renderQuiz(); show('quiz');
+}
+
+function renderQuiz(){
+  if(S.qzDone){
+    document.getElementById('qz-qs').style.display='none';
+    document.getElementById('qz-subm').style.display='none';
+    document.getElementById('qz-score').style.display='block';
+    const correct=S.qzQs.filter(q=>S.qzAns[q.id]==='known').length;
+    const tot=S.qzQs.length;
+    document.getElementById('sc-big').textContent=`${correct}/${tot}`;
+    document.getElementById('sc-msg').textContent=
+      correct===tot?'🎉 Perfect! You\'re exam-ready!':
+      correct>=tot*.7?'👍 Great job! Review the ones you missed.':
+      '📚 Keep studying — you\'ll get there!';
+    return;
+  }
+  document.getElementById('qz-qs').style.display='block';
+  const mod=q=>q.m==='Module I'?'m1':'m2';
+  document.getElementById('qz-qs').innerHTML=S.qzQs.map((q,i)=>`
+    <div class="qcard" id="qc-${q.id}">
+      <div class="ttag"><span class="mbadge ${mod(q)}">${q.m}</span>${esc(q.t)}</div>
+      <div class="qq"><strong>Q${i+1}:</strong> ${esc(q.q)}</div>
+      ${S.qzRev[q.id]
+        ?`<div class="abox">${esc(q.a)}</div>`
+        :`<button class="rbtn" onclick="revQz('${q.id}')">Reveal Answer</button>`}
+      <div class="sa">
+        <button class="abtn g${S.qzAns[q.id]==='known'?' on':''}" onclick="setQzA('${q.id}','known')">✓ Got it</button>
+        <button class="abtn r${S.qzAns[q.id]==='unknown'?' on':''}" onclick="setQzA('${q.id}','unknown')">✗ Didn't know</button>
+      </div>
+    </div>`).join('');
+  updateQzBtn();
+}
+
+function revQz(id){S.qzRev[id]=true;renderQuiz();}
+function setQzA(id,v){
+  S.qzAns[id]=v; updateQzBtn();
+  const c=document.getElementById('qc-'+id);
+  if(c){
+    const bs=c.querySelectorAll('.abtn');
+    bs[0].className='abtn g'+(v==='known'?' on':'');
+    bs[1].className='abtn r'+(v==='unknown'?' on':'');
+  }
+}
+function updateQzBtn(){
+  const n=Object.keys(S.qzAns).length, tot=S.qzQs.length;
+  const b=document.getElementById('qz-subm');
+  b.disabled=n<tot;
+  b.textContent=`Submit Quiz (${n}/${tot} answered)`;
+}
+function submitQuiz(){S.qzDone=true;renderQuiz();}
+
+/* ── REVIEW ── */
+function startReview(){
+  S.rvFilter='All Topics'; S.rvExp={};
+  document.getElementById('hbadge').textContent='Review Mode';
+  buildRvFilters(); renderReview(); show('review');
+}
+
+function buildRvFilters(){
+  document.getElementById('rv-fbar').innerHTML=
+    FILTERS_RV.map(f=>`<button class="fb${S.rvFilter===f?' on':''}" onclick="setRvF('${f.replace(/'/g,"\\'")}')">
+      ${esc(f)}</button>`).join('');
+}
+
+function setRvF(f){S.rvFilter=f;S.rvExp={};buildRvFilters();renderReview();}
+
+function renderReview(){
+  const qs=getQ(S.rvFilter);
+  document.getElementById('rv-sub').textContent=`${qs.length} questions — click "Show Answer" to reveal`;
+  const mod=q=>q.m==='Module I'?'m1':'m2';
+  document.getElementById('rv-list').innerHTML=qs.map((q,i)=>{
+    const st=S.known[q.id]===true?'known':S.known[q.id]===false?'unknown':'';
+    return `<div class="rcard ${st}" id="rv-${q.id}">
+      <div class="rh">
+        <div>
+          <div class="ttag"><span class="mbadge ${mod(q)}">${q.m}</span>${esc(q.t)}</div>
+          <div class="rq"><strong>Q${i+1}:</strong> ${esc(q.q)}</div>
+        </div>
+        <button class="rbtn" style="white-space:nowrap;margin:0" onclick="togRv('${q.id}')">
+          ${S.rvExp[q.id]?'Hide':'Show Answer'}</button>
+      </div>
+      ${S.rvExp[q.id]?`<div class="abox">${esc(q.a)}</div>`:''}
+      <div class="sa" style="margin-top:10px">
+        <button class="abtn g${S.known[q.id]===true?' on':''}" onclick="markRv('${q.id}',true)">✓ Know it</button>
+        <button class="abtn r${S.known[q.id]===false?' on':''}" onclick="markRv('${q.id}',false)">✗ Need Practice</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function togRv(id){S.rvExp[id]=!S.rvExp[id];renderReview();}
+function markRv(id,v){
+  S.known[id]=S.known[id]===v?undefined:v;
+  if(S.known[id]===undefined) delete S.known[id];
+  renderReview();
+}
+</script>
+</body>
+</html>
